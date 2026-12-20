@@ -37,6 +37,10 @@ MAILTO_SUB = f"mailto:{SITE['agent_email']}?subject={quote(SUBJECT)}"
 # 统一 CTA 文案（CRO I2）
 CTA_SUB = "✉ 订阅机票资讯"
 
+# 推广 / 合作链接（全站显眼入口；按站点免责声明显式标注「广告」）
+PROMO_URL = "https://s.ly.com/ruwAZp5Xz"
+PROMO_REL = 'target="_blank" rel="nofollow sponsored noopener"'
+
 NAV = [
     ("index.html", "首页"),
     ("price.html", "航空公司导航"),
@@ -3058,12 +3062,34 @@ def head(title, desc, active, canonical, jsonld):
 """
 
 
+def promo_strip():
+    """全站顶部推广条（显式标注「广告」）"""
+    return f"""<div class="promo-strip" role="complementary" aria-label="广告推广">
+  <div class="container promo-strip-inner">
+    <a class="promo-strip-link" href="{PROMO_URL}" {PROMO_REL}>
+      <span class="promo-badge">广告</span>
+      <span class="promo-label">同程旅行机票查询<span class="promo-tail"> · 实时航班与票价查询</span></span>
+      <span class="promo-go">立即前往 →</span>
+    </a>
+  </div>
+</div>
+"""
+
+
+def promo_float():
+    """全站右下角悬浮推广入口（显式标注「广告」）"""
+    return f"""<a class="promo-float" href="{PROMO_URL}" {PROMO_REL} aria-label="广告：同程旅行机票查询">
+  <span class="promo-badge">广告</span><span><span class="promo-float-brand">同程旅行</span>查机票 →</span>
+</a>
+"""
+
+
 def header(active):
     links = "\n".join(
         f'        <li><a href="{f}"{" class=\"is-active\"" if f == active else ""}>{e(n)}</a></li>'
         for f, n in NAV
     )
-    return f"""<header class="site-header">
+    return f"""{promo_strip()}<header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="{SITE['name']} 首页">
       <span class="brand-mark" aria-hidden="true">机</span>
@@ -3083,7 +3109,7 @@ def header(active):
     </div>
   </div>
 </header>
-"""
+{promo_float()}"""
 
 
 def subscribe_band():
@@ -3321,6 +3347,13 @@ def build_index():
           <span class="tag">✉ {SITE['agent_email']}</span>
         </div>
         <div class="hero-tags">{tags}</div>
+        <a class="promo-hero" href="{PROMO_URL}" {PROMO_REL}>
+          <span class="promo-hero-text">
+            <span class="promo-hero-title"><span class="promo-badge">广告</span>同程旅行 · 机票查询与预订</span>
+            <span class="promo-hero-desc">实时航班与票价查询，前往同程旅行平台一键直达</span>
+          </span>
+          <span class="promo-hero-btn">立即查询 →</span>
+        </a>
       </div>
       <div class="search-card">
         <h3>站内搜索</h3>
